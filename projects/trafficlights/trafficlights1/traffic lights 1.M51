@@ -1,0 +1,263 @@
+BL51 BANKED LINKER/LOCATER V6.00                                                        05/03/2024  10:27:09  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.00, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE traffic lights 1.obj TO traffic lights 1
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  traffic lights 1.obj (TRAFFIC_LIGHTS_1)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  traffic lights 1 (TRAFFIC_LIGHTS_1)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     0055H     UNIT         ?PR?MAIN?TRAFFIC_LIGHTS_1
+            CODE    0855H     0038H     UNIT         ?PR?_DELAY?TRAFFIC_LIGHTS_1
+            CODE    088DH     001DH     UNIT         ?PR?GET_READY_E?TRAFFIC_LIGHTS_1
+            CODE    08AAH     001DH     UNIT         ?PR?GET_READY_W?TRAFFIC_LIGHTS_1
+            CODE    08C7H     001DH     UNIT         ?PR?GET_READY_N?TRAFFIC_LIGHTS_1
+            CODE    08E4H     001DH     UNIT         ?PR?GET_READY_S?TRAFFIC_LIGHTS_1
+            CODE    0901H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   traffic lights 1 (TRAFFIC_LIGHTS_1)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?TRAFFIC_LIGHTS_1
+
+?PR?MAIN?TRAFFIC_LIGHTS_1
+  +--> ?PR?GET_READY_E?TRAFFIC_LIGHTS_1
+  +--> ?PR?_DELAY?TRAFFIC_LIGHTS_1
+  +--> ?PR?GET_READY_W?TRAFFIC_LIGHTS_1
+  +--> ?PR?GET_READY_N?TRAFFIC_LIGHTS_1
+  +--> ?PR?GET_READY_S?TRAFFIC_LIGHTS_1
+
+?PR?GET_READY_E?TRAFFIC_LIGHTS_1
+  +--> ?PR?_DELAY?TRAFFIC_LIGHTS_1
+
+?PR?GET_READY_W?TRAFFIC_LIGHTS_1
+  +--> ?PR?_DELAY?TRAFFIC_LIGHTS_1
+
+?PR?GET_READY_N?TRAFFIC_LIGHTS_1
+BL51 BANKED LINKER/LOCATER V6.00                                                      05/03/2024  10:27:09  PAGE 2
+
+
+  +--> ?PR?_DELAY?TRAFFIC_LIGHTS_1
+
+?PR?GET_READY_S?TRAFFIC_LIGHTS_1
+  +--> ?PR?_DELAY?TRAFFIC_LIGHTS_1
+
+
+
+SYMBOL TABLE OF MODULE:  traffic lights 1 (TRAFFIC_LIGHTS_1)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        TRAFFIC_LIGHTS_1
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:088DH         PUBLIC        get_ready_e
+  D:0090H         PUBLIC        P1
+  B:0090H.0       PUBLIC        e_red
+  D:00A0H         PUBLIC        P2
+  C:08C7H         PUBLIC        get_ready_n
+  B:0090H.6       PUBLIC        n_red
+  C:08E4H         PUBLIC        get_ready_s
+  B:00A0H.1       PUBLIC        s_red
+  C:08AAH         PUBLIC        get_ready_w
+  B:0090H.3       PUBLIC        w_red
+  C:0800H         PUBLIC        main
+  B:0090H.1       PUBLIC        e_green
+  B:0090H.7       PUBLIC        n_green
+  B:0090H.2       PUBLIC        e_yellow
+  B:00A0H.2       PUBLIC        s_green
+  B:0090H.4       PUBLIC        w_green
+  B:00A0H.0       PUBLIC        n_yellow
+  C:0867H         PUBLIC        _delay
+  B:00A0H.3       PUBLIC        s_yellow
+  B:0090H.5       PUBLIC        w_yellow
+  -------         PROC          MAIN
+  C:0800H         LINE#         25
+  C:0800H         LINE#         26
+  C:0800H         LINE#         27
+  C:0800H         LINE#         28
+  C:0800H         LINE#         29
+  C:0803H         LINE#         30
+  C:0805H         LINE#         31
+  C:0807H         LINE#         32
+  C:0809H         LINE#         34
+  C:080BH         LINE#         35
+  C:080DH         LINE#         36
+  C:080DH         LINE#         38
+  C:080DH         LINE#         39
+  C:080DH         LINE#         40
+  C:080DH         LINE#         42
+  C:080DH         LINE#         43
+  C:080DH         LINE#         44
+  C:080DH         LINE#         46
+  C:0810H         LINE#         48
+  C:0813H         LINE#         50
+  C:0815H         LINE#         51
+  C:0817H         LINE#         52
+BL51 BANKED LINKER/LOCATER V6.00                                                      05/03/2024  10:27:09  PAGE 3
+
+
+  C:0819H         LINE#         54
+  C:081BH         LINE#         55
+  C:081DH         LINE#         56
+  C:081DH         LINE#         58
+  C:081DH         LINE#         59
+  C:081DH         LINE#         60
+  C:081DH         LINE#         62
+  C:081DH         LINE#         63
+  C:081DH         LINE#         64
+  C:081DH         LINE#         66
+  C:0820H         LINE#         68
+  C:0823H         LINE#         69
+  C:0825H         LINE#         70
+  C:0827H         LINE#         71
+  C:0829H         LINE#         73
+  C:082BH         LINE#         74
+  C:082DH         LINE#         75
+  C:082FH         LINE#         77
+  C:0831H         LINE#         78
+  C:0833H         LINE#         79
+  C:0835H         LINE#         81
+  C:0837H         LINE#         82
+  C:0839H         LINE#         83
+  C:0839H         LINE#         85
+  C:083CH         LINE#         87
+  C:083FH         LINE#         88
+  C:0841H         LINE#         89
+  C:0843H         LINE#         90
+  C:0845H         LINE#         92
+  C:0847H         LINE#         93
+  C:0849H         LINE#         94
+  C:084BH         LINE#         96
+  C:084DH         LINE#         97
+  C:084FH         LINE#         98
+  C:084FH         LINE#         100
+  C:084FH         LINE#         101
+  C:084FH         LINE#         102
+  C:084FH         LINE#         104
+  C:0852H         LINE#         105
+  -------         ENDPROC       MAIN
+  C:085BH         SYMBOL        L?0030
+  C:0861H         SYMBOL        L?0031
+  -------         PROC          L?0029
+  -------         ENDPROC       L?0029
+  C:085BH         SYMBOL        L?0030
+  C:0861H         SYMBOL        L?0031
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        val
+  -------         DO            
+  D:0002H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:0867H         LINE#         109
+  C:0867H         LINE#         110
+  C:0867H         LINE#         111
+  C:0868H         LINE#         112
+  C:0877H         LINE#         113
+BL51 BANKED LINKER/LOCATER V6.00                                                      05/03/2024  10:27:09  PAGE 4
+
+
+  C:0877H         LINE#         114
+  C:0885H         LINE#         115
+  C:088CH         LINE#         116
+  -------         ENDPROC       _DELAY
+  -------         PROC          GET_READY_E
+  -------         DO            
+  D:0082H         SYMBOL        a
+  -------         ENDDO         
+  C:088DH         LINE#         118
+  C:088DH         LINE#         119
+  C:088DH         LINE#         120
+  C:088DH         LINE#         121
+  C:0892H         LINE#         122
+  C:0892H         LINE#         123
+  C:0894H         LINE#         124
+  C:089BH         LINE#         125
+  C:089DH         LINE#         126
+  C:08A0H         LINE#         127
+  C:08A9H         LINE#         128
+  -------         ENDPROC       GET_READY_E
+  -------         PROC          GET_READY_W
+  -------         DO            
+  D:0082H         SYMBOL        a
+  -------         ENDDO         
+  C:08AAH         LINE#         130
+  C:08AAH         LINE#         131
+  C:08AAH         LINE#         132
+  C:08AAH         LINE#         133
+  C:08AFH         LINE#         134
+  C:08AFH         LINE#         135
+  C:08B1H         LINE#         136
+  C:08B8H         LINE#         137
+  C:08BAH         LINE#         138
+  C:08BDH         LINE#         139
+  C:08C6H         LINE#         140
+  -------         ENDPROC       GET_READY_W
+  -------         PROC          GET_READY_N
+  -------         DO            
+  D:0082H         SYMBOL        a
+  -------         ENDDO         
+  C:08C7H         LINE#         141
+  C:08C7H         LINE#         142
+  C:08C7H         LINE#         143
+  C:08C7H         LINE#         144
+  C:08CCH         LINE#         145
+  C:08CCH         LINE#         146
+  C:08CEH         LINE#         147
+  C:08D5H         LINE#         148
+  C:08D7H         LINE#         149
+  C:08DAH         LINE#         150
+  C:08E3H         LINE#         151
+  -------         ENDPROC       GET_READY_N
+  -------         PROC          GET_READY_S
+  -------         DO            
+  D:0082H         SYMBOL        a
+  -------         ENDDO         
+  C:08E4H         LINE#         152
+BL51 BANKED LINKER/LOCATER V6.00                                                      05/03/2024  10:27:09  PAGE 5
+
+
+  C:08E4H         LINE#         153
+  C:08E4H         LINE#         154
+  C:08E4H         LINE#         155
+  C:08E9H         LINE#         156
+  C:08E9H         LINE#         157
+  C:08EBH         LINE#         158
+  C:08F2H         LINE#         159
+  C:08F4H         LINE#         160
+  C:08F7H         LINE#         161
+  C:0900H         LINE#         162
+  -------         ENDPROC       GET_READY_S
+  -------         ENDMOD        TRAFFIC_LIGHTS_1
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0101H BYTE (12%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=272
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

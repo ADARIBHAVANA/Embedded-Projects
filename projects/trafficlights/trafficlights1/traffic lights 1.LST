@@ -1,0 +1,189 @@
+C51 COMPILER V8.02   TRAFFIC_LIGHTS_1                                                      05/03/2024 10:27:09 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE TRAFFIC_LIGHTS_1
+OBJECT MODULE PLACED IN traffic lights 1.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE traffic lights 1.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include<reg51.h>
+   2          
+   3          sbit e_red = P1^0;
+   4          sbit e_green = P1^1;
+   5          sbit e_yellow = P1^2;
+   6          
+   7          sbit w_red = P1^3;
+   8          sbit w_green = P1^4;
+   9          sbit w_yellow = P1^5;
+  10          
+  11          sbit n_red = P1^6;
+  12          sbit n_green = P1^7;
+  13          sbit n_yellow = P2^0;
+  14          
+  15          sbit s_red = P2^1;
+  16          sbit s_green = P2^2;
+  17          sbit s_yellow = P2^3;
+  18          
+  19          void delay(int val);
+  20          void get_ready_e();
+  21          void get_ready_w();
+  22          void get_ready_n();
+  23          void get_ready_s();
+  24          
+  25          void main()
+  26          {
+  27   1      while(1)
+  28   1      {
+  29   2        get_ready_e();
+  30   2        e_red = 0;
+  31   2        e_green = 1;
+  32   2        e_yellow = 0;
+  33   2      
+  34   2        w_red = 1;
+  35   2        w_green = 0;
+  36   2        w_yellow = 0;
+  37   2      
+  38   2        s_red = 1;
+  39   2        s_green = 0;
+  40   2        s_yellow = 0;
+  41   2      
+  42   2        n_red = 1;
+  43   2        n_green = 0;
+  44   2        n_yellow = 0;
+  45   2        
+  46   2        delay(1000);
+  47   2      
+  48   2        get_ready_w();
+  49   2      
+  50   2        e_red = 1;
+  51   2        e_green = 0;
+  52   2        e_yellow = 0;
+  53   2      
+  54   2        w_red = 0;
+  55   2        w_green = 1;
+C51 COMPILER V8.02   TRAFFIC_LIGHTS_1                                                      05/03/2024 10:27:09 PAGE 2   
+
+  56   2        w_yellow = 0;
+  57   2      
+  58   2        s_red = 1;
+  59   2        s_green = 0;
+  60   2        s_yellow = 0;
+  61   2      
+  62   2        n_red = 1;
+  63   2        n_green = 0;
+  64   2        n_yellow = 0;
+  65   2      
+  66   2        delay(1000);
+  67   2      
+  68   2        get_ready_n();
+  69   2        e_red = 1;
+  70   2        e_green = 0;
+  71   2        e_yellow = 0;
+  72   2      
+  73   2        w_red = 1;
+  74   2        w_green = 0;
+  75   2        w_yellow = 0;
+  76   2      
+  77   2        s_red = 1;
+  78   2        s_green = 0;
+  79   2        s_yellow = 0;
+  80   2      
+  81   2        n_red = 0;
+  82   2        n_green = 1;
+  83   2        n_yellow = 0;
+  84   2      
+  85   2        delay(1000);
+  86   2      
+  87   2        get_ready_s();
+  88   2        e_red = 1;
+  89   2        e_green = 0;
+  90   2        e_yellow = 0;
+  91   2      
+  92   2        w_red = 1;
+  93   2        w_green = 0;
+  94   2        w_yellow = 0;
+  95   2      
+  96   2        s_red = 0;
+  97   2        s_green = 1;
+  98   2        s_yellow = 0;
+  99   2      
+ 100   2        n_red = 1;
+ 101   2        n_green = 0;
+ 102   2        n_yellow = 0;
+ 103   2      
+ 104   2        delay(1000);
+ 105   2      }
+ 106   1      }
+ 107          
+ 108          
+ 109          void delay(int val)
+ 110          {
+ 111   1              int i,j=0;
+ 112   1              for(i=0;i<=val;i++)
+ 113   1              {
+ 114   2              for(j=0;j<=1000;j++);
+ 115   2              }
+ 116   1      }
+ 117          
+C51 COMPILER V8.02   TRAFFIC_LIGHTS_1                                                      05/03/2024 10:27:09 PAGE 3   
+
+ 118          void get_ready_e()
+ 119          {
+ 120   1          int a=0;
+ 121   1              for(a=0;a<=5;a++)
+ 122   1              {
+ 123   2              e_yellow = 1; 
+ 124   2              delay(50);
+ 125   2              e_yellow = 0; 
+ 126   2              delay(50);
+ 127   2              }
+ 128   1      }
+ 129          
+ 130          void get_ready_w()
+ 131          {
+ 132   1          int a=0;
+ 133   1              for(a=0;a<=5;a++)
+ 134   1              {
+ 135   2              w_yellow = 1; 
+ 136   2              delay(50);
+ 137   2              w_yellow = 0; 
+ 138   2              delay(50);
+ 139   2              }
+ 140   1      }
+ 141          void get_ready_n()
+ 142          {
+ 143   1          int a=0;
+ 144   1              for(a=0;a<=5;a++)
+ 145   1              {
+ 146   2              n_yellow = 1; 
+ 147   2              delay(50);
+ 148   2              n_yellow = 0; 
+ 149   2              delay(50);
+ 150   2              }
+ 151   1      }
+ 152          void get_ready_s()
+ 153          {
+ 154   1          int a=0;
+ 155   1              for(a=0;a<=5;a++)
+ 156   1              {
+ 157   2              s_yellow = 1; 
+ 158   2              delay(50);
+ 159   2              s_yellow = 0; 
+ 160   2              delay(50);
+ 161   2              }
+ 162   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    257    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

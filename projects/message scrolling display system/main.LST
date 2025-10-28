@@ -1,0 +1,85 @@
+C51 COMPILER V8.02   MAIN                                                                  06/15/2025 07:03:59 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include <reg51.h>
+   2          sbit rs=P1^0;
+   3          sbit rw=P1^1;
+   4          sbit e= P1^2;
+   5          void delay(unsigned int);
+   6          void cmd(unsigned char);
+   7          void dat(unsigned char);
+   8          
+   9          void main(void)
+  10          {
+  11   1      unsigned char ch[]="HAPPY FATHERS";
+  12   1      unsigned char ch1[]="DAY";
+  13   1      unsigned int i,j,k;
+  14   1      
+  15   1      cmd(0x38);
+  16   1      cmd(0x01);
+  17   1      cmd(0x0c);
+  18   1      cmd(0x83);
+  19   1      cmd(0x06);
+  20   1      
+  21   1      for(i=0;ch[i]!='\0';i++)
+  22   1      dat(ch[i]);
+  23   1      
+  24   1      cmd(0xc3);
+  25   1      for(j=0;ch1[j]!='\0';j++)
+  26   1      {
+  27   2      dat(ch1[j]);
+  28   2      }
+  29   1      while(1){
+  30   2      for(k=0;k<16;k++)
+  31   2      {
+  32   3      cmd(0x1c);
+  33   3      }
+  34   2      }
+  35   1      }
+  36          void delay(unsigned int t)
+  37          {
+  38   1      unsigned int i,j;
+  39   1      e=1;
+  40   1      for(i=0;i<t;i++)
+  41   1      for(j=0;j<1275;j++);
+  42   1      e=0;
+  43   1      }
+  44          
+  45          void cmd(unsigned char ch)
+  46          {
+  47   1      
+  48   1      rs=0;
+  49   1      rw=0;
+  50   1       P2=ch;
+  51   1       delay(20);
+  52   1       }
+  53           void dat(unsigned char ch)
+  54           {
+  55   1       
+C51 COMPILER V8.02   MAIN                                                                  06/15/2025 07:03:59 PAGE 2   
+
+  56   1       rs=1;
+  57   1       rw=0;
+  58   1       P2=ch;
+  59   1       delay(20);
+  60   1       }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    213    ----
+   CONSTANT SIZE    =     18    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      24
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

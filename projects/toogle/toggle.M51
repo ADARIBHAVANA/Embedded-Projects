@@ -1,0 +1,115 @@
+BL51 BANKED LINKER/LOCATER V6.00                                                        05/03/2024  10:50:49  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.00, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE toogle.obj TO toggle
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  toogle.obj (TOOGLE)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  toggle (TOOGLE)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0004H     UNIT         _DATA_GROUP_
+            IDATA   000CH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     005CH     UNIT         ?PR?MAIN?TOOGLE
+            CODE    085CH     0029H     UNIT         ?PR?_DELAY?TOOGLE
+            CODE    0885H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   toggle (TOOGLE)
+
+
+SEGMENT                          DATA_GROUP 
+  +--> CALLED SEGMENT          START    LENGTH
+----------------------------------------------
+?C_C51STARTUP                  -----    -----
+  +--> ?PR?MAIN?TOOGLE
+
+?PR?MAIN?TOOGLE                0008H    0004H
+  +--> ?PR?_DELAY?TOOGLE
+
+
+
+SYMBOL TABLE OF MODULE:  toggle (TOOGLE)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        TOOGLE
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  C:0800H         PUBLIC        main
+  C:085FH         PUBLIC        _delay
+  -------         PROC          MAIN
+BL51 BANKED LINKER/LOCATER V6.00                                                      05/03/2024  10:50:49  PAGE 2
+
+
+  -------         DO            
+  D:0008H         SYMBOL        i
+  D:000AH         SYMBOL        j
+  -------         ENDDO         
+  C:0800H         LINE#         7
+  C:0800H         LINE#         8
+  C:0800H         LINE#         9
+  C:0800H         LINE#         10
+  C:0800H         LINE#         11
+  C:0805H         LINE#         12
+  C:0809H         LINE#         13
+  C:0809H         LINE#         14
+  C:080CH         LINE#         15
+  C:080FH         LINE#         16
+  C:0812H         LINE#         17
+  C:0815H         LINE#         18
+  C:0818H         LINE#         19
+  C:082BH         LINE#         21
+  C:083DH         LINE#         22
+  C:083DH         LINE#         23
+  C:0840H         LINE#         24
+  C:0843H         LINE#         25
+  C:0849H         LINE#         26
+  C:084CH         LINE#         27
+  C:0852H         LINE#         28
+  -------         ENDPROC       MAIN
+  -------         PROC          L?0021
+  -------         ENDPROC       L?0021
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        val
+  -------         DO            
+  D:0002H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:085FH         LINE#         38
+  C:085FH         LINE#         39
+  C:085FH         LINE#         40
+  C:0860H         LINE#         41
+  C:086FH         LINE#         42
+  C:086FH         LINE#         43
+  C:087DH         LINE#         45
+  C:0884H         LINE#         48
+  -------         ENDPROC       _DELAY
+  -------         ENDMOD        TOOGLE
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0085H BYTE ( 6%) *
+******************************************************************************
+
+Program Size: data=13.0 xdata=0 code=148
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

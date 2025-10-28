@@ -1,0 +1,46 @@
+C51 COMPILER V8.02   MAIN                                                                  05/03/2024 09:15:57 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include<reg51.h>
+   2          #define led P1
+   3          void delay(int val);
+   4          void main()
+   5          {
+   6   1      led = 0x03;
+   7   1      delay(100);
+   8   1      led = 0x0c;
+   9   1      delay(100);
+  10   1      led = 0x30; 
+  11   1      delay(100);
+  12   1      led = 0xc0;
+  13   1      delay(100);
+  14   1      }
+  15          
+  16          void delay(int val)
+  17          {
+  18   1          int i,j=0;
+  19   1              for (i=0;i<=val;i++)
+  20   1              {
+  21   2                      for(j=0;j<=1000;j++);
+  22   2              }
+  23   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     70    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

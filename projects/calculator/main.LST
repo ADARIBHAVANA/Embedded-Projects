@@ -1,0 +1,248 @@
+C51 COMPILER V8.02   MAIN                                                                  05/21/2024 09:58:44 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include <regx52.h>
+   2          #include <stdio.h>
+   3          
+   4          void init();
+   5          void command(unsigned int);
+   6          void write_data(unsigned char);
+   7          void delay(unsigned char );
+   8          void msDelay(unsigned int);
+   9          char process_key(int,int,int,int,char,char,char,char);
+  10          void num_generator(char,int *);
+  11          void write_result(int,char);
+  12          
+  13          sbit EN = P3^2; // Enable LCD
+  14          sbit RW = P3^3; // Read Write 
+  15          sbit RS = P3^4; // Register Select
+  16          
+  17          void main()
+  18          {
+  19   1      int i,j,* operand ,operand1=0,operand2=0,result=0;
+  20   1      int i_arr[4][4] = {{0,1,1,1},{1,0,1,1},{1,1,0,1},{1,1,1,0}};
+  21   1      char pressed_key,operator1='a',negative='N';
+  22   1      char c_arr[4][4] = {{'7','4','1','o'},{'8','5','2','0'},{'9','6','3','='},{'/','*','-','+'}},error[10]={'M
+             -','A','T','H',' ','E','R','R','O','R'};
+  23   1      P1 = 0xff;
+  24   1      operand = &operand1;
+  25   1      while(1)
+  26   1      {
+  27   2      for(i=0;i<4;i++)
+  28   2       {
+  29   3         pressed_key = process_key(i_arr[i][0],i_arr[i][1],i_arr[i][2],i_arr[i][3],c_arr[i][0],c_arr[i][1],c_arr
+             -[i][2],c_arr[i][3]);
+  30   3         if(pressed_key=='/'||pressed_key=='*'||pressed_key=='-'||pressed_key=='+')
+  31   3         {
+  32   4          operand = &operand2;
+  33   4          operator1 = pressed_key;
+  34   4         }
+  35   3         if((pressed_key != 'Z')&&(pressed_key!= '=')&&(pressed_key!= '/')&&(pressed_key!= '*')&&(pressed_key!= 
+             -'-')&&(pressed_key!= '+'))
+  36   3         {
+  37   4          num_generator(pressed_key,operand);
+  38   4         }
+  39   3         // Make a function generate_result
+  40   3         if(pressed_key == '=')
+  41   3         {
+  42   4          // Make a function generate_result in which all the mess below this line will be processed..
+  43   4          if(operator1== '*')
+  44   4          result = operand1*operand2;
+  45   4          
+  46   4          if(operator1== '/')
+  47   4          if(operand2==0)
+  48   4          {
+  49   5           command(0xC0);
+  50   5           for(j=0;j<10;j++)
+  51   5           write_data(error[j]);
+  52   5           msDelay(500);
+C51 COMPILER V8.02   MAIN                                                                  05/21/2024 09:58:44 PAGE 2   
+
+  53   5           init();
+  54   5          }
+  55   4          else
+  56   4           result = operand1/operand2;
+  57   4          
+  58   4          if(operator1== '-')
+  59   4          {
+  60   5          if (operand1>operand2)
+  61   5          result = operand1-operand2;
+  62   5          else
+  63   5          {
+  64   6          result = operand2-operand1;
+  65   6          command(0xC0);
+  66   6          negative = 'Y';
+  67   6          }
+  68   5          }
+  69   4          
+  70   4          if(operator1== '+')
+  71   4          result = operand1+operand2;
+  72   4          
+  73   4          write_result(result,negative);
+  74   4         }
+  75   3       }
+  76   2      }
+  77   1      }
+  78          
+  79          // LCD initilaizer function
+  80          void init()
+  81          {
+  82   1       delay(3500);
+  83   1       command(0x38);
+  84   1       delay(3500);
+  85   1       command(0x38);
+  86   1       delay(3500);
+  87   1       command(0x38);
+  88   1       delay(350);
+  89   1       command(0x38);
+  90   1       command(0x1C);
+  91   1       command(0x0E);
+  92   1       command(0x06);
+  93   1       command(0x01);
+  94   1       delay(3500);
+  95   1       command(0x00);
+  96   1       main();
+  97   1      }
+  98          
+  99          // Sends different commands to LCD
+ 100          void command(unsigned int comm)
+ 101          {
+ 102   1       RW = 0;
+ 103   1       RS = 0;
+ 104   1       P2 = comm;
+ 105   1       EN = 1;
+ 106   1       delay(3500);
+ 107   1       EN = 0;
+ 108   1      }
+ 109          
+ 110          // Process and check the press of key
+ 111          char process_key(int a,int b,int c,int d,char A,char B,char C,char D)
+ 112          {
+ 113   1       char ch = 'Z';
+ 114   1       P1_0=a;
+C51 COMPILER V8.02   MAIN                                                                  05/21/2024 09:58:44 PAGE 3   
+
+ 115   1       P1_1=b;
+ 116   1       P1_2=c;
+ 117   1       P1_3=d;
+ 118   1       
+ 119   1       if(P1_4==0)
+ 120   1       {
+ 121   2        ch = A;
+ 122   2       }
+ 123   1       if(P1_5==0)
+ 124   1       {
+ 125   2        ch = B;
+ 126   2       }
+ 127   1       if(P1_6==0)
+ 128   1       {
+ 129   2        ch = C;
+ 130   2       }
+ 131   1       if(P1_7==0)
+ 132   1       {
+ 133   2        if (D == 'o')
+ 134   2        init();
+ 135   2        else
+ 136   2         ch = D;
+ 137   2       }
+ 138   1       if(ch!= 'Z')
+ 139   1       {
+ 140   2        write_data(ch);
+ 141   2        msDelay(100);
+ 142   2       }
+ 143   1       return ch;
+ 144   1      }
+ 145          
+ 146          // Used to write data in char on LCD
+ 147          void write_data(unsigned char ch)
+ 148          {
+ 149   1        RW = 0;
+ 150   1        RS = 1;
+ 151   1        P2 = ch;
+ 152   1        EN = 1;
+ 153   1        delay(3500);
+ 154   1        EN = 0;
+ 155   1      }
+ 156          
+ 157          void num_generator(char ch,int *operand)
+ 158          {
+ 159   1      int digit;
+ 160   1      digit = ch - '0';
+ 161   1      *operand = digit + (*operand*10);
+ 162   1      }
+ 163          
+ 164          void write_result(int num,char neg)
+ 165          {
+ 166   1       int i=0,j,rem;
+ 167   1       char rev_num[20];
+ 168   1       command(0xC0);
+ 169   1       if(neg == 'Y')
+ 170   1       {
+ 171   2       write_data('-');
+ 172   2       }
+ 173   1       do
+ 174   1          {
+ 175   2          rem = num%10;
+ 176   2          num = num /10;
+C51 COMPILER V8.02   MAIN                                                                  05/21/2024 09:58:44 PAGE 4   
+
+ 177   2          rev_num[i] = (char)rem+'0';
+ 178   2          i++;
+ 179   2          }while(num>0);
+ 180   1        for(j=i-1;j>=0;j--)
+ 181   1          {
+ 182   2            RW = 0;
+ 183   2         RS = 1;
+ 184   2         P2 = rev_num[j];
+ 185   2         EN = 1;
+ 186   2         delay(3500);
+ 187   2         EN = 0;  
+ 188   2          }
+ 189   1      }
+ 190          
+ 191          //Function for generation of delay
+ 192          void delay(unsigned char c)
+ 193          {
+ 194   1      unsigned int i;
+ 195   1      unsigned char j;
+ 196   1      for(i=0;i<=3;i++)
+ 197   1      {
+ 198   2      for(j=0;j<=c;j++); 
+ 199   2      }
+ 200   1      }
+ 201          
+ 202          // Generates delay in milli seconds
+ 203          void msDelay(unsigned int time)
+ 204          {
+ 205   1       TL0 = 0xEF;     
+ 206   1       TH0 = 0xAF;      
+ 207   1       TR0 = 1;
+ 208   1       while(time--)
+ 209   1       {
+ 210   2        while(TF0 == 0);
+ 211   2        TF0 = 0;
+ 212   2        TL0 = 0xEF;     
+ 213   2        TH0 = 0xAF;      
+ 214   2       }
+ 215   1       TR0 = 0;
+ 216   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    955    ----
+   CONSTANT SIZE    =     58    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----     116
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

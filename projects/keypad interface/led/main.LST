@@ -1,0 +1,161 @@
+C51 COMPILER V8.02   MAIN                                                                  05/09/2024 13:02:20 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include<reg51.h>
+   2          
+   3          #define led P3
+   4          #define lcd P1
+   5          sbit rs = P3^0;
+   6          sbit en = P3^1;
+   7          
+   8          sbit r1 = P2^0;
+   9          sbit r2 = P2^1;
+  10          sbit r3 = P2^2;
+  11          sbit r4 = P2^3;
+  12          
+  13          sbit c1 = P2^4;
+  14          sbit c2 = P2^5;
+  15          sbit c3 = P2^6;
+  16          
+  17          sbit led1 = P3^2;
+  18          sbit led2 = P3^3;
+  19          
+  20          char get_key();
+  21          char read_keypad();
+  22          void lcd_init();
+  23          void lcd_cmd(unsigned char ch);
+  24          void lcd_data(unsigned char ch);
+  25          void display(unsigned char s[]);
+  26          void delay(int val);
+  27          void main()
+  28          {
+  29   1         lcd_init();
+  30   1         led1 = 0; led2 = 0;
+  31   1         lcd_cmd(0x01);
+  32   1         lcd_cmd(0x80);
+  33   1         display("Load1:");
+  34   1         lcd_cmd(0xc0);
+  35   1         display("Load2:");
+  36   1              while(1)
+  37   1              {
+  38   2               char new_key = get_key();
+  39   2               lcd_cmd(0x8f);
+  40   2               lcd_data(new_key);
+  41   2               
+  42   2               if(new_key=='1')
+  43   2               {led1=1;lcd_cmd(0x88);display("on ");}
+  44   2               if(new_key=='2')
+  45   2               {led1=0;lcd_cmd(0x88);display("off ");}
+  46   2               if(new_key=='3')
+  47   2               {led2=1;lcd_cmd(0xC8);display("on ");}
+  48   2               if(new_key=='4')
+  49   2               {led2=0;lcd_cmd(0xC8);display("off ");}
+  50   2               if(new_key=='5')
+  51   2               {led1=1;led2=1;lcd_cmd(0x88);display("on ");lcd_cmd(0xC8);display("on ");}
+  52   2               if(new_key=='6')
+  53   2               {led1=0;led2=0;lcd_cmd(0x88);display("off ");lcd_cmd(0xC8);display("off ");}
+  54   2              }
+  55   1      } 
+C51 COMPILER V8.02   MAIN                                                                  05/09/2024 13:02:20 PAGE 2   
+
+  56          
+  57          char read_keypad()
+  58          {
+  59   1      r1=0;r2=1;r3=1;r4=1;
+  60   1      if(c1==0){while(c1==0);return '1';}
+  61   1      if(c2==0){while(c2==0);return '2';}
+  62   1      if(c3==0){while(c3==0);return '3';}
+  63   1      
+  64   1      r1=1;r2=0;r3=1;r4=1;
+  65   1      if(c1==0){while(c1==0);return '4';}
+  66   1      if(c2==0){while(c2==0);return '5';}
+  67   1      if(c3==0){while(c3==0);return '6';}
+  68   1      
+  69   1      r1=1;r2=1;r3=0;r4=1;
+  70   1      if(c1==0){while(c1==0);return '7';}
+  71   1      if(c2==0){while(c2==0);return '8';}
+  72   1      if(c3==0){while(c3==0);return '9';}
+  73   1      
+  74   1      r1=1;r2=1;r3=1;r4=0;
+  75   1      if(c1==0){while(c1==0);return '*';}
+  76   1      if(c2==0){while(c2==0);return '0';}
+  77   1      if(c3==0){while(c3==0);return '#';}
+  78   1      
+  79   1      return 'n';
+  80   1      }
+  81          
+  82          char get_key()
+  83          {
+  84   1      char key = 'n';
+  85   1      while(key == 'n')
+  86   1      {
+  87   2      key = read_keypad();
+  88   2      }
+  89   1       return key;
+  90   1      }
+  91          
+  92          
+  93          void lcd_cmd(unsigned char ch)
+  94          {
+  95   1      rs = 0;
+  96   1      lcd = ch;
+  97   1      en = 1;
+  98   1      delay(1);
+  99   1      en=0;
+ 100   1      }
+ 101          
+ 102          void lcd_data(unsigned char ch)
+ 103          {
+ 104   1      rs = 1;
+ 105   1      lcd = ch;
+ 106   1      en = 1;
+ 107   1      delay(1);
+ 108   1      en=0;
+ 109   1      }
+ 110          
+ 111          void lcd_init()
+ 112          {
+ 113   1      lcd_cmd(0x38);
+ 114   1      lcd_cmd(0x01);
+ 115   1      lcd_cmd(0x0E);
+ 116   1      lcd_cmd(0x06);
+ 117   1      }
+C51 COMPILER V8.02   MAIN                                                                  05/09/2024 13:02:20 PAGE 3   
+
+ 118          
+ 119          void delay(int val)
+ 120          {
+ 121   1      int i,j=0;
+ 122   1      for(i=0;i<=val;i++)
+ 123   1      {
+ 124   2      for(j=0;j<=1000;j++);
+ 125   2      }
+ 126   1      }
+ 127          void display(unsigned char s[])
+ 128          {
+ 129   1      int k=0;
+ 130   1      for(k=0;s[k]!='\0';k++)
+ 131   1      {
+ 132   2      lcd_data(s[k]);
+ 133   2      }
+ 134   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    482    ----
+   CONSTANT SIZE    =     23    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       6
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

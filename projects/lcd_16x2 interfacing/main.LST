@@ -1,0 +1,88 @@
+C51 COMPILER V8.02   MAIN                                                                  06/15/2025 07:06:08 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include<reg51.h>
+   2          #define lcd P2
+   3          sbit rs=P3^0;
+   4          sbit en=P3^1;
+   5          void  delay(int val);
+   6          void lcd_cmd(unsigned char ch);
+   7          void lcd_data(unsigned char ch);
+   8          void lcd_init();
+   9          void display(unsigned char s[]);
+  10          
+  11          void main()
+  12          {
+  13   1          lcd_init();
+  14   1          while (1)
+  15   1              {
+  16   2                 lcd_cmd(0x01);
+  17   2                 lcd_cmd(0x83);
+  18   2                 display("HAPPY FATHERS");
+  19   2                 lcd_cmd(0xc5);
+  20   2                 display("  DAY");
+  21   2                 delay(100);
+  22   2              }
+  23   1      }
+  24          void lcd_cmd(unsigned char ch)
+  25          {
+  26   1       rs=0;
+  27   1       lcd=ch;
+  28   1       en=1;
+  29   1       delay(1);
+  30   1       en=0;
+  31   1       }
+  32          
+  33          void lcd_data(unsigned char ch)
+  34          {
+  35   1       rs=1;
+  36   1       lcd=ch;
+  37   1       en=1;
+  38   1       delay(1);
+  39   1       en=0;
+  40   1       }
+  41          void lcd_init()
+  42          {
+  43   1      lcd_cmd(0x38); //8bit 2 lines
+  44   1      lcd_cmd(0x01); //to clear screen
+  45   1      lcd_cmd(0x0E); //display on cursor on
+  46   1      lcd_cmd(0x06); 
+  47   1      }
+  48          void  delay(int val)
+  49          {
+  50   1      int i,j=0;
+  51   1      for (i=0;i<=val;i++)
+  52   1      {
+  53   2      for (j=0;j<=1000;j++);
+  54   2      }
+  55   1      }
+C51 COMPILER V8.02   MAIN                                                                  06/15/2025 07:06:08 PAGE 2   
+
+  56          void display(unsigned char s[])
+  57          {
+  58   1          int k=0;
+  59   1              for(k=0;s[k]!='\0';k++)
+  60   1              {
+  61   2              lcd_data(s[k]);
+  62   2              }
+  63   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    174    ----
+   CONSTANT SIZE    =     20    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       5
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

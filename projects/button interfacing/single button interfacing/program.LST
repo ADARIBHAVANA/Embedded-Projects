@@ -1,0 +1,41 @@
+C51 COMPILER V8.02   PROGRAM                                                               05/03/2024 12:04:40 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE PROGRAM
+OBJECT MODULE PLACED IN program.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE program.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include<reg51.h>
+   2          sbit led = P1^0;
+   3          sbit button =P2^0;
+   4          
+   5          void main()
+   6          {
+   7   1              while(1)
+   8   1              {
+   9   2              if(button == 0)
+  10   2              {
+  11   3               led=1;
+  12   3              }
+  13   2              else
+  14   2              {
+  15   3              led=0;
+  16   3              }
+  17   2              }
+  18   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     11    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

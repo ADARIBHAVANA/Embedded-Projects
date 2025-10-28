@@ -1,0 +1,82 @@
+C51 COMPILER V8.02   MAIN                                                                  05/03/2024 12:47:50 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include<reg51.h>
+   2          
+   3          sbit led1 = P1^0;
+   4          sbit led2 = P1^1;
+   5          sbit led3 = P1^2;
+   6          sbit led4 = P1^3;
+   7          sbit button1 = P2^0;
+   8          sbit button2 = P2^1;
+   9          sbit button3 = P2^2;
+  10          sbit button4 = P2^3;
+  11          
+  12          void main()
+  13          {
+  14   1                      while(1)
+  15   1                      {
+  16   2                      if(button1 == 0)
+  17   2                      {
+  18   3                      led1=1;
+  19   3                      }
+  20   2                      else
+  21   2                      {
+  22   3                      led1=0;
+  23   3                      }
+  24   2                      {
+  25   3                      if(button2 == 0)
+  26   3                      {
+  27   4                      led2=1;
+  28   4                      }
+  29   3                      else
+  30   3                      {
+  31   4                      led2=0;
+  32   4                      }
+  33   3                      }
+  34   2                      {
+  35   3                      if(button3 == 0)
+  36   3                      {
+  37   4                      led3=1;
+  38   4                      }
+  39   3                      else
+  40   3                      {
+  41   4                      led3=0;
+  42   4                      }
+  43   3                      {
+  44   4                      if(button4 == 0)
+  45   4                      {
+  46   5                      led4=1;
+  47   5                      }
+  48   4                      else
+  49   4                      {
+  50   5                      led4=0;
+  51   5                      }
+  52   4                      }
+  53   3      
+  54   3       }
+  55   2       }
+C51 COMPILER V8.02   MAIN                                                                  05/03/2024 12:47:50 PAGE 2   
+
+  56   1       }
+  57                  
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     38    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

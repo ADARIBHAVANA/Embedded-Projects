@@ -1,0 +1,121 @@
+BL51 BANKED LINKER/LOCATER V6.00                                                        05/20/2024  23:09:51  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.00, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE main.obj TO main
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  main (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     0032H     UNIT         ?PR?MAIN?MAIN
+            CODE    0832H     000CH     UNIT         ?C_C51STARTUP
+            CODE    083EH     0009H     UNIT         ?PR?MOTORON?MAIN
+            CODE    0847H     0009H     UNIT         ?PR?MOTOROFF?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   main (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN
+  +--> ?PR?MOTORON?MAIN
+  +--> ?PR?MOTOROFF?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  main (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  B:00A0H.0       PUBLIC        in1
+  B:00A0H.1       PUBLIC        in2
+BL51 BANKED LINKER/LOCATER V6.00                                                      05/20/2024  23:09:51  PAGE 2
+
+
+  B:00A0H.2       PUBLIC        in3
+  B:00A0H.3       PUBLIC        in4
+  B:0090H.0       PUBLIC        ir1
+  B:0090H.1       PUBLIC        ir2
+  B:0090H.2       PUBLIC        ir3
+  C:083EH         PUBLIC        motoron
+  C:0800H         PUBLIC        main
+  C:0847H         PUBLIC        motoroff
+  -------         PROC          MAIN
+  C:0800H         LINE#         17
+  C:0800H         LINE#         18
+  C:0800H         LINE#         20
+  C:0800H         LINE#         21
+  C:0800H         LINE#         23
+  C:0809H         LINE#         24
+  C:0809H         LINE#         25
+  C:080CH         LINE#         27
+  C:080CH         LINE#         28
+  C:0815H         LINE#         29
+  C:0815H         LINE#         30
+  C:0818H         LINE#         31
+  C:0818H         LINE#         32
+  C:0821H         LINE#         33
+  C:0821H         LINE#         34
+  C:0824H         LINE#         35
+  C:0824H         LINE#         36
+  C:082DH         LINE#         37
+  C:082DH         LINE#         38
+  C:0830H         LINE#         39
+  C:0830H         LINE#         40
+  -------         ENDPROC       MAIN
+  -------         PROC          MOTORON
+  C:083EH         LINE#         42
+  C:083EH         LINE#         43
+  C:083EH         LINE#         44
+  C:0840H         LINE#         45
+  C:0842H         LINE#         46
+  C:0844H         LINE#         47
+  C:0846H         LINE#         48
+  -------         ENDPROC       MOTORON
+  -------         PROC          MOTOROFF
+  C:0847H         LINE#         50
+  C:0847H         LINE#         51
+  C:0847H         LINE#         52
+  C:0849H         LINE#         53
+  C:084BH         LINE#         54
+  C:084DH         LINE#         55
+  C:084FH         LINE#         56
+  -------         ENDPROC       MOTOROFF
+  -------         ENDMOD        MAIN
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0044H BYTE ( 3%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=83
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

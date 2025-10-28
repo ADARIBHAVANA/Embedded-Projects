@@ -1,0 +1,50 @@
+C51 COMPILER V8.02   MAIN                                                                  05/03/2024 15:09:57 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include<reg51.h>
+   2          #define segment P2
+   3          void delay(int val);
+   4          void main()
+   5          {
+   6   1      segment=0x3f;delay(500);
+   7   1      segment=0x06;delay(500);
+   8   1      segment=0x5b;delay(500);
+   9   1      segment=0x4f;delay(500);
+  10   1      segment=0x66;delay(500);
+  11   1      segment=0x6d;delay(500);
+  12   1      segment=0x7d;delay(500);
+  13   1      segment=0x07;delay(500);
+  14   1      segment=0x7f;delay(500);
+  15   1      segment=0x6f;delay(500);
+  16   1      }
+  17          void delay (int val)
+  18          {
+  19   1              int i,j=0;
+  20   1              for(i=0;i<=val;i++)
+  21   1              {
+  22   2                      for(j=0;j<=1000;j++);
+  23   2              }
+  24   1      }
+  25          
+  26          
+  27           
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    106    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

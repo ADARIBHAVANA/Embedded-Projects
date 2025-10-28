@@ -1,0 +1,81 @@
+C51 COMPILER V8.02   MAIN                                                                  05/20/2024 23:09:51 PAGE 1   
+
+
+C51 COMPILER V8.02, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include<reg51.h>
+   2          
+   3          sbit rs = P1^3;
+   4          sbit en = P2^4;
+   5          
+   6          sbit in1 = P2^0;
+   7          sbit in2 = P2^1;
+   8          sbit in3 = P2^2;
+   9          sbit in4 = P2^3;
+  10          
+  11          sbit ir1 = P1^0;
+  12          sbit ir2 = P1^1;
+  13          sbit ir3 = P1^2;
+  14          void motoron();
+  15          void motoroff();
+  16          
+  17          void main()
+  18          {
+  19   1      
+  20   1      while(1)
+  21   1      {
+  22   2      
+  23   2      if(ir1==0&&ir2==0&&ir3==0)
+  24   2      {
+  25   3      motoron();
+  26   3      
+  27   3      }
+  28   2      if(ir1==1&&ir2==0&&ir3==0)
+  29   2      {
+  30   3      motoron();
+  31   3      }
+  32   2      if(ir1==1&&ir2==1&&ir3==0)
+  33   2      {
+  34   3      motoron();
+  35   3      }
+  36   2      if(ir1==1&&ir2==1&&ir3==1)
+  37   2      {
+  38   3      motoroff();;
+  39   3      }
+  40   2      }
+  41   1      }
+  42          void motoron()
+  43          {
+  44   1      in1 = 1;
+  45   1      in2 = 0;
+  46   1      in3 = 1;
+  47   1      in4 = 0;
+  48   1      }
+  49          
+  50          void motoroff()
+  51          {
+  52   1      in1 = 0;
+  53   1      in2 = 0;
+  54   1      in3 = 0;
+  55   1      in4 = 0;
+C51 COMPILER V8.02   MAIN                                                                  05/20/2024 23:09:51 PAGE 2   
+
+  56   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     68    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
